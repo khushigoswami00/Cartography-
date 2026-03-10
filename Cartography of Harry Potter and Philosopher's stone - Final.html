@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heterotopian Cartography: Harry Potter and the Philosopher's Stone</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Text', 'Garamond', 'Georgia', serif;
+            background: #0f0f1a;
+            color: #e8e8e8;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: linear-gradient(135deg, #2a1a3a 0%, #1a1a2e 100%);
+            border-radius: 15px;
+            border: 3px solid #8b7355;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #d4af37;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            color: #c4c4c4;
+            font-style: italic;
+            margin: 10px 0;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .theory-panel {
+            background: rgba(42, 26, 58, 0.9);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid #8b7355;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .theory-panel h3 {
+            color: #d4af37;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #8b7355;
+            padding-bottom: 10px;
+        }
+        
+        .principle {
+            margin: 12px 0;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 3px solid #8b7355;
+            border-radius: 4px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+        
+        .principle:hover {
+            background: rgba(139, 115, 85, 0.2);
+            border-left-color: #d4af37;
+        }
+        
+        .principle strong {
+            color: #d4af37;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 0;
+            font-size: 0.9em;
+            padding: 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .legend-item:hover {
+            background: rgba(139, 115, 85, 0.2);
+        }
+        
+        .legend-color {
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            border: 2px solid #666;
+            flex-shrink: 0;
+        }
+        
+        .map-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #2a1a3a 50%, #1a1a2e 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border: 3px solid #8b7355;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .map-title {
+            text-align: center;
+            color: #d4af37;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-variant: small-caps;
+            letter-spacing: 3px;
+        }
+        
+        .instruction-banner {
+            background: rgba(139, 115, 85, 0.3);
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: pulse-border 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-border {
+            0%, 100% { border-color: #d4af37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+            50% { border-color: #ffd700; box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); }
+        }
+        
+        .instruction-banner h3 {
+            color: #d4af37;
+            font-size: 1.3em;
+            margin-bottom: 8px;
+        }
+        
+        svg {
+            width: 100%;
+            height: 700px;
+            border-radius: 10px;
+            background: radial-gradient(circle at 50% 50%, #2a1a3a 0%, #0f0f1a 100%);
+            border: 1px solid #4a3a2a;
+        }
+        
+        .location-group {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .location-group:hover {
+            filter: brightness(1.5) drop-shadow(0 0 12px currentColor);
+        }
+        
+        .location-group:hover .location-shape {
+            stroke-width: 4;
+        }
+        
+        .location-group.selected .location-shape {
+            filter: brightness(1.6) drop-shadow(0 0 20px currentColor);
+            stroke-width: 5;
+        }
+        
+        .location-label {
+            font-family: 'Crimson Text', serif;
+            font-size: 12px;
+            font-weight: 700;
+            fill: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9),
+                         -1px -1px 2px rgba(0, 0, 0, 0.7);
+            pointer-events: none;
+            letter-spacing: 0.5px;
+        }
+        
+        .connection-line {
+            stroke: #6b5a3f;
+            stroke-width: 2;
+            stroke-dasharray: 6, 4;
+            opacity: 0.5;
+            fill: none;
+            pointer-events: none;
+        }
+        
+        .zone-label {
+            font-size: 14px;
+            fill: #8b7355;
+            opacity: 0.6;
+            font-style: italic;
+            pointer-events: none;
+        }
+        
+        .analysis-panel {
+            grid-column: 1 / -1;
+            background: rgba(42, 26, 58, 0.9);
+            border-radius: 12px;
+            padding: 35px;
+            border: 2px solid #8b7355;
+            min-height: 350px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .analysis-panel h2 {
+            color: #d4af37;
+            font-size: 2.2em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .category-tag {
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 0.95em;
+            margin: 5px 8px 15px 0;
+            font-weight: 600;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .textual-evidence {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 18px;
+            border-left: 4px solid #d4af37;
+            margin: 18px 0;
+            border-radius: 6px;
+            font-style: italic;
+            color: #ddd;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .analysis-content {
+            margin: 25px 0;
+        }
+        
+        .analysis-content h3 {
+            color: #c4af77;
+            font-size: 1.5em;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #6b5a3f;
+            padding-bottom: 8px;
+        }
+        
+        .foucault-principle {
+            background: rgba(139, 115, 85, 0.25);
+            padding: 16px;
+            margin: 12px 0;
+            border-radius: 8px;
+            border-left: 4px solid #8b7355;
+            transition: all 0.3s ease;
+        }
+        
+        .foucault-principle:hover {
+            background: rgba(139, 115, 85, 0.35);
+            border-left-color: #d4af37;
+        }
+        
+        .foucault-principle strong {
+            color: #d4af37;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                position: relative;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Heterotopian Cartography ⚡</h1>
+            <div class="subtitle">Spatial Analysis of Harry Potter and the Philosopher's Stone</div>
+            <div class="subtitle" style="font-size: 1.1em;">Through Michel Foucault's Theory of Heterotopias (1967)</div>
+        </header>
+        
+        <div class="main-grid">
+            <div class="sidebar">
+                <div class="theory-panel">
+                    <h3>Foucault's Six Principles</h3>
+                    
+                    <div class="principle">
+                        <strong>1. Crisis & Deviation</strong><br>
+                        Privileged or forbidden places for individuals in states of crisis or deviation from norms
+                    </div>
+                    
+                    <div class="principle">
+                        <strong>2. Historical Function</strong><br>
+                        Heterotopias can change function across different historical synchronies
+                    </div>
+                    
+                    <div class="principle">
+                        <strong>3. Juxtaposition</strong><br>
+                        Capability of juxtaposing several incompatible spaces in a single real place
+                    </div>
+                    
+                    <div class="principle">
+                        <strong>4. Heterochronies</strong><br>
+                        Linked to slices of time that break with traditional temporality
+                    </div>
+                    
+                    <div class="principle">
+                        <strong>5. Opening/Closing</strong><br>
+                        Systems of access that isolate yet make them penetrable through ritual
+                    </div>
+                    
+                    <div class="principle">
+                        <strong>6. Function</strong><br>
+                        Either create space of illusion or create space of compensation
+                    </div>
+                </div>
+                
+                <div class="theory-panel">
+                    <h3>Heterotopia Types</h3>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #8b4513;"></div>
+                        <span><strong>Crisis/Deviation</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #9370db;"></div>
+                        <span><strong>Threshold/Liminal</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #8b0000;"></div>
+                        <span><strong>Central Heterotopia</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #d4af37;"></div>
+                        <span><strong>Compensation</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2f4f2f;"></div>
+                        <span><strong>Transgressive</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #483d8b;"></div>
+                        <span><strong>Illusion</strong></span>
+                    </div>
+                    
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #696969;"></div>
+                        <span><strong>Accumulation</strong></span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <div class="map-title">⊰ Spatial Architecture of the Philosopher's Stone ⊱</div>
+                
+                <div class="instruction-banner">
+                    <h3>🗺️ Click Any Location on the Map</h3>
+                    <p style="color: #ddd;">Explore the heterotopian spaces through Foucault's theoretical framework</p>
+                </div>
+                
+                <svg viewBox="0 0 1000 700" id="map-svg">
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        
+                        <filter id="shadow">
+                            <feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity="0.5"/>
+                        </filter>
+                    </defs>
+                    
+                    <!-- Zone labels -->
+                    <text x="120" y="620" class="zone-label">Muggle World</text>
+                    <text x="250" y="380" class="zone-label">Wizarding London</text>
+                    <text x="550" y="150" class="zone-label">Hogwarts Domain</text>
+                    
+                    <!-- Connection lines showing spatial relationships -->
+                    <path class="connection-line" d="M 140,580 Q 200,500 280,450" />
+                    <path class="connection-line" d="M 280,450 L 400,350" />
+                    <path class="connection-line" d="M 400,350 Q 480,280 550,230" />
+                    <path class="connection-line" d="M 550,230 L 600,150" />
+                    <path class="connection-line" d="M 550,230 L 750,200" />
+                    <path class="connection-line" d="M 550,230 L 480,330" />
+                    <path class="connection-line" d="M 550,230 L 780,320" />
+                    <path class="connection-line" d="M 550,230 L 850,280" />
+                    <path class="connection-line" d="M 280,450 L 220,500" />
+                    <path class="connection-line" d="M 220,500 L 180,540" />
+                    <path class="connection-line" d="M 550,230 L 390,380" />
+                    
+                    <!-- MUGGLE WORLD -->
+                    
+                    <!-- Privet Drive -->
+                    <g class="location-group" data-location="privet" onclick="showAnalysis('privet')">
+                        <rect class="location-shape" x="100" y="550" width="80" height="70" rx="5" 
+                              fill="#8b4513" stroke="#a0522d" stroke-width="3" filter="url(#glow)"/>
+                        <text x="140" y="580" class="location-label" text-anchor="middle" font-size="13px">PRIVET</text>
+                        <text x="140" y="595" class="location-label" text-anchor="middle" font-size="13px">DRIVE</text>
+                    </g>
+                    
+                    <!-- Cupboard -->
+                    <g class="location-group" data-location="cupboard" onclick="showAnalysis('cupboard')">
+                        <rect class="location-shape" x="90" y="490" width="45" height="40" 
+                              fill="#654321" stroke="#8b4513" stroke-width="2" filter="url(#glow)"/>
+                        <text x="112" y="472" class="location-label" text-anchor="middle" font-size="10px">Cupboard</text>
+                    </g>
+                    
+                    <!-- Zoo -->
+                    <g class="location-group" data-location="zoo" onclick="showAnalysis('zoo')">
+                        <ellipse class="location-shape" cx="280" cy="450" rx="60" ry="45" 
+                                 fill="#556b2f" stroke="#6b8e23" stroke-width="3" filter="url(#glow)"/>
+                        <text x="280" y="445" class="location-label" text-anchor="middle" font-size="11px">Reptile</text>
+                        <text x="280" y="460" class="location-label" text-anchor="middle" font-size="11px">House</text>
+                    </g>
+                    
+                    <!-- THRESHOLD SPACES -->
+                    
+                    <!-- Platform 9¾ -->
+                    <g class="location-group" data-location="platform" onclick="showAnalysis('platform')">
+                        <polygon class="location-shape" points="370,320 440,320 455,390 355,390" 
+                                 fill="#9370db" stroke="#ba55d3" stroke-width="4" filter="url(#glow)"/>
+                        <text x="405" y="345" class="location-label" text-anchor="middle" font-size="14px">Platform</text>
+                        <text x="405" y="362" class="location-label" text-anchor="middle" font-size="18px">9¾</text>
+                    </g>
+                    
+                    <!-- WIZARDING LONDON -->
+                    
+                    <!-- Leaky Cauldron -->
+                    <g class="location-group" data-location="leaky" onclick="showAnalysis('leaky')">
+                        <rect class="location-shape" x="155" y="530" width="50" height="35" 
+                              fill="#8b7355" stroke="#a0826d" stroke-width="2" filter="url(#glow)"/>
+                        <text x="180" y="543" class="location-label" text-anchor="middle" font-size="9px">Leaky</text>
+                        <text x="180" y="555" class="location-label" text-anchor="middle" font-size="9px">Cauldron</text>
+                    </g>
+                    
+                    <!-- Diagon Alley -->
+                    <g class="location-group" data-location="diagon" onclick="showAnalysis('diagon')">
+                        <path class="location-shape" d="M 190,470 L 260,445 L 280,520 L 210,545 Z" 
+                              fill="#d4af37" stroke="#ffd700" stroke-width="4" filter="url(#glow)"/>
+                        <text x="235" y="490" class="location-label" text-anchor="middle" font-size="13px">DIAGON</text>
+                        <text x="235" y="505" class="location-label" text-anchor="middle" font-size="13px">ALLEY</text>
+                    </g>
+                    
+                    <!-- Gringotts -->
+                    <g class="location-group" data-location="gringotts" onclick="showAnalysis('gringotts')">
+                        <polygon class="location-shape" points="200,390 270,365 295,420 225,445" 
+                                 fill="#696969" stroke="#a9a9a9" stroke-width="4" filter="url(#glow)"/>
+                        <text x="247" y="410" class="location-label" text-anchor="middle" font-size="12px">GRINGOTTS</text>
+                    </g>
+                    
+                    <!-- HOGWARTS -->
+                    
+                    <!-- Hogwarts Castle (Central) -->
+                    <g class="location-group" data-location="hogwarts" onclick="showAnalysis('hogwarts')">
+                        <polygon class="location-shape" points="550,160 660,190 650,290 450,290 440,190" 
+                                 fill="#8b0000" stroke="#dc143c" stroke-width="5" filter="url(#glow)"/>
+                        <text x="550" y="225" class="location-label" text-anchor="middle" font-size="22px">HOGWARTS</text>
+                        <text x="550" y="245" class="location-label" text-anchor="middle" font-size="11px">School of Witchcraft</text>
+                        <text x="550" y="260" class="location-label" text-anchor="middle" font-size="11px">and Wizardry</text>
+                    </g>
+                    
+                    <!-- Sorting Hat -->
+                    <g class="location-group" data-location="sorting" onclick="showAnalysis('sorting')">
+                        <circle class="location-shape" cx="600" cy="150" r="32" 
+                                fill="#8b4789" stroke="#9932cc" stroke-width="3" filter="url(#glow)"/>
+                        <text x="600" y="146" class="location-label" text-anchor="middle" font-size="10px">Sorting</text>
+                        <text x="600" y="158" class="location-label" text-anchor="middle" font-size="10px">Hat</text>
+                    </g>
+                    
+                    <!-- Mirror of Erised -->
+                    <g class="location-group" data-location="mirror" onclick="showAnalysis('mirror')">
+                        <rect class="location-shape" x="720" y="170" width="60" height="60" 
+                              fill="#483d8b" stroke="#6a5acd" stroke-width="4" filter="url(#glow)" 
+                              transform="rotate(45 750 200)"/>
+                        <text x="750" y="145" class="location-label" text-anchor="middle" font-size="11px">Mirror of</text>
+                        <text x="750" y="160" class="location-label" text-anchor="middle" font-size="11px">Erised</text>
+                    </g>
+                    
+                    <!-- Forbidden Forest -->
+                    <g class="location-group" data-location="forest" onclick="showAnalysis('forest')">
+                        <ellipse class="location-shape" cx="850" cy="280" rx="65" ry="50" 
+                                 fill="#2f4f2f" stroke="#3cb371" stroke-width="4" filter="url(#glow)"/>
+                        <text x="850" y="275" class="location-label" text-anchor="middle" font-size="12px">FORBIDDEN</text>
+                        <text x="850" y="290" class="location-label" text-anchor="middle" font-size="12px">FOREST</text>
+                    </g>
+                    
+                    <!-- Library -->
+                    <g class="location-group" data-location="library" onclick="showAnalysis('library')">
+                        <rect class="location-shape" x="355" y="370" width="70" height="50" 
+                              fill="#8b7355" stroke="#a0826d" stroke-width="3" filter="url(#glow)"/>
+                        <text x="390" y="390" class="location-label" text-anchor="middle" font-size="11px">Library</text>
+                        <text x="390" y="405" class="location-label" text-anchor="middle" font-size="9px">(Restricted)</text>
+                    </g>
+                    
+                    <!-- Quidditch Pitch -->
+                    <g class="location-group" data-location="quidditch" onclick="showAnalysis('quidditch')">
+                        <ellipse class="location-shape" cx="780" cy="320" rx="55" ry="70" 
+                                 fill="#1e3a8a" stroke="#3b82f6" stroke-width="4" filter="url(#glow)"/>
+                        <text x="780" y="315" class="location-label" text-anchor="middle" font-size="12px">QUIDDITCH</text>
+                        <text x="780" y="330" class="location-label" text-anchor="middle" font-size="12px">PITCH</text>
+                    </g>
+                    
+                    <!-- Underground Chambers -->
+                    <g class="location-group" data-location="chambers" onclick="showAnalysis('chambers')">
+                        <path class="location-shape" d="M 440,340 L 620,340 L 600,450 L 460,450 Z" 
+                              fill="#8b7355" stroke="#a0826d" stroke-width="4" filter="url(#glow)"/>
+                        <text x="530" y="375" class="location-label" text-anchor="middle" font-size="13px">Underground</text>
+                        <text x="530" y="390" class="location-label" text-anchor="middle" font-size="13px">Chambers</text>
+                        <text x="530" y="407" class="location-label" text-anchor="middle" font-size="9px">Third Floor Corridor</text>
+                    </g>
+                    
+                    <!-- Common Rooms -->
+                    <g class="location-group" data-location="common" onclick="showAnalysis('common')">
+                        <circle class="location-shape" cx="370" cy="220" r="30" 
+                                fill="#9d1a1a" stroke="#dc143c" stroke-width="3" filter="url(#glow)"/>
+                        <text x="370" y="220" class="location-label" text-anchor="middle" font-size="10px">Common</text>
+                        <text x="370" y="232" class="location-label" text-anchor="middle" font-size="10px">Rooms</text>
+                    </g>
+                    
+                    <!-- Moving Staircases -->
+                    <g class="location-group" data-location="stairs" onclick="showAnalysis('stairs')">
+                        <path class="location-shape" d="M 620,210 L 640,230 L 660,220 L 680,240 L 700,230 L 720,250" 
+                              stroke="#8b7355" stroke-width="10" fill="none" filter="url(#glow)"/>
+                        <text x="670" y="195" class="location-label" text-anchor="middle" font-size="10px">Moving</text>
+                        <text x="670" y="207" class="location-label" text-anchor="middle" font-size="10px">Stairs</text>
+                    </g>
+                    
+                    <!-- Hogwarts Express -->
+                    <g class="location-group" data-location="train" onclick="showAnalysis('train')">
+                        <rect class="location-shape" x="440" y="80" width="110" height="45" rx="8" 
+                              fill="#8b0000" stroke="#dc143c" stroke-width="3" filter="url(#glow)"/>
+                        <text x="495" y="105" class="location-label" text-anchor="middle" font-size="13px">Hogwarts Express</text>
+                        <circle cx="460" cy="120" r="6" fill="#333"/>
+                        <circle cx="530" cy="120" r="6" fill="#333"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="analysis-panel" id="analysis">
+            <h2>🔮 Interactive Heterotopian Analysis</h2>
+            <p style="font-size: 1.15em; color: #ddd; margin-top: 15px;">
+                Click any location on the fantasy map above to explore its spatial function through Foucault's six principles of heterotopias, 
+                supported by textual evidence from J.K. Rowling's novel.
+            </p>
+            <p style="font-size: 1em; color: #aaa; margin-top: 15px; font-style: italic;">
+                💡 Each analysis includes: textual evidence, theoretical framework, and application of Foucault's principles.
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        const analyses = {
+            privet: {
+                name: "4 Privet Drive",
+                category: "Crisis & Deviation Heterotopia",
+                color: "#8b4513",
+                textEvidence: '"Mr and Mrs Dursley, of number four, Privet Drive, were proud to say that they were perfectly normal, thank you very much" (p. 7). The obsessive normality masks the presence of the magical "deviant."',
+                description: "Privet Drive represents Foucault's deviation heterotopia—a space where individuals whose behavior deviates from the required norm are placed. Harry, as a wizard in a Muggle household, embodies absolute deviation from the Dursleys' constructed normalcy.",
+                principles: [
+                    {
+                        name: "Principle 1: Crisis/Deviation",
+                        analysis: "The Dursleys attempt to 'stamp out' Harry's magical nature, treating it as dangerous deviation. This space functions to contain and suppress the abnormal, much like Foucault's description of psychiatric hospitals and prisons as deviation heterotopias replacing crisis heterotopias in modern society."
+                    },
+                    {
+                        name: "Principle 5: Systems of Opening/Closing",
+                        analysis: "The house is a space of imprisonment for Harry. Escape requires external intervention (Hagrid's forced entry) and the revelation of his true identity. The Dursleys' attempts to prevent Harry receiving his Hogwarts letter represent the system of exclusion breaking down."
+                    },
+                    {
+                        name: "Principle 6: Function in Relation to Space",
+                        analysis: "Privet Drive functions as a space of illusion—it presents the illusion of perfect suburban normality while suppressing the magical reality that threatens it. The Dursleys' 'perfectly normal' claim exposes the constructed nature of all normalcy."
+                    }
+                ],
+                foucaultQuote: "Cases of this are rest homes and psychiatric hospitals, and of course prisons... individuals whose behavior is deviant in relation to the required mean or norm are placed."
+            },
+            
+            cupboard: {
+                name: "The Cupboard Under the Stairs",
+                category: "Crisis Heterotopia (within Deviation Space)",
+                color: "#654321",
+                textEvidence: '"Harry was used to spiders, because the cupboard under the stairs was full of them" (p. 20). "Perhaps it had something to do with living in a dark cupboard" (p. 21).',
+                description: "The cupboard represents the ultimate space of containment—a heterotopia within a heterotopia. It is simultaneously Harry's bedroom and a storage space, literalizing his status as an unwanted object to be hidden away.",
+                principles: [
+                    {
+                        name: "Principle 1: Extreme Crisis/Deviation",
+                        analysis: "The cupboard is a space of punishment and concealment for magical identity. Harry's confinement here represents the Dursleys' attempt to literally closet his otherness, to make invisible what threatens their constructed reality."
+                    },
+                    {
+                        name: "Principle 3: Juxtaposition of Incompatible Spaces",
+                        analysis: "Foucault notes heterotopias juxtapose 'several spaces, several sites that are in themselves incompatible.' The cupboard simultaneously functions as: storage space, bedroom, prison cell, and eventually the site of Harry's introduction to his magical identity (the letters arrive addressed to 'The Cupboard under the Stairs')."
+                    }
+                ]
+            },
+            
+            zoo: {
+                name: "Reptile House (Zoo)",
+                category: "Threshold Heterotopia",
+                color: "#556b2f",
+                textEvidence: '"Harry could have sworn he heard the snake say: Thank you" (p. 28). The glass vanishes, allowing communication and liberation across species/reality boundaries.',
+                description: "The zoo represents Harry's first conscious manifestation of magic and communication across forbidden boundaries. The glass barrier between Harry and the snake symbolizes the membrane between Muggle and magical worlds—a barrier Harry unknowingly dissolves.",
+                principles: [
+                    {
+                        name: "Principle 5: Systems of Opening/Closing",
+                        analysis: "The glass serves as both barrier and transparent membrane. Harry's magic literally removes the barrier, allowing passage and communication. This prefigures the constant barrier-crossing that structures the novel."
+                    },
+                    {
+                        name: "Threshold Function",
+                        analysis: "This space marks the first breach between worlds before Harry even knows two worlds exist. His conversation with the snake and his accidental liberation of it foreshadow his own escape from captivity."
+                    }
+                ]
+            },
+            
+            platform: {
+                name: "Platform 9¾",
+                category: "Threshold/Liminal Heterotopia",
+                color: "#9370db",
+                textEvidence: '"Platform nine... platform ten. Your platform should be somewhere in the middle, but they don\'t seem to have built it yet, do they?" (p. 91). The platform exists between numbered platforms, accessible only through ritual passage.',
+                description: "The quintessential liminal space—existing between platforms 9 and 10, hidden within mundane space yet accessible through knowledge and belief. Platform 9¾ represents Foucault's principle that heterotopias 'presuppose a system of opening and closing that both isolates them and makes them penetrable.'",
+                principles: [
+                    {
+                        name: "Principle 5: Ritual Access System",
+                        analysis: "Entry requires both knowledge (where to go) and courage (willingness to run at a solid barrier). The Weasleys' casual passage demonstrates that what appears impossible to the uninitiated becomes routine through insider knowledge."
+                    },
+                    {
+                        name: "Invisibility to Outsiders",
+                        analysis: "The platform is literally invisible to Muggles, existing as Foucault describes: 'outside of all places, even though it may be possible to indicate their location in reality.'"
+                    },
+                    {
+                        name: "Principle 3: Juxtaposition",
+                        analysis: "Magical space exists within/alongside Muggle space—two incompatible realities occupying the same physical location."
+                    }
+                ]
+            },
+            
+            diagon: {
+                name: "Diagon Alley",
+                category: "Compensation Heterotopia",
+                color: "#d4af37",
+                textEvidence: '"Welcome," said Hagrid, "to Diagon Alley" (p. 71). A complete wizarding economy compressed into a single street.',
+                description: "Diagon Alley represents Foucault's compensation heterotopia—a space that creates 'another real space, as perfect, as meticulous, as well arranged as ours is messy, ill constructed, and jumbled.'",
+                principles: [
+                    {
+                        name: "Principle 6: Compensation Function",
+                        analysis: "Diagon Alley is compensatory—a medieval marketplace preserved in perfect order within modern London, offering an alternative to Muggle commercial chaos."
+                    },
+                    {
+                        name: "Principle 4: Heterochrony",
+                        analysis: "The Alley exists in its own temporal logic—medieval architecture, pre-modern commerce coexisting with 1990s London just beyond its boundaries."
+                    },
+                    {
+                        name: "Principle 5: Hidden Access",
+                        analysis: "Entry requires passage through the Leaky Cauldron and the ritual of tapping specific bricks on a wall. The space is hidden within London yet completely separate from it."
+                    }
+                ]
+            },
+            
+            leaky: {
+                name: "The Leaky Cauldron",
+                category: "Threshold Space (within Threshold)",
+                color: "#8b7355",
+                textEvidence: '"For a famous place, it was very dark and shabby. A few old women were sitting in a corner, drinking tiny glasses of sherry" (p. 68-69). Muggles pass by without seeing it.',
+                description: "The Leaky Cauldron is a threshold within a threshold—a public house that serves as the gateway between Muggle London and Diagon Alley.",
+                principles: [
+                    {
+                        name: "Nested Heterotopia",
+                        analysis: "The pub exists as a semi-visible space between the fully Muggle world and the fully magical Diagon Alley. It serves as a decompression chamber between realities."
+                    },
+                    {
+                        name: "Principle 5: Selective Visibility",
+                        analysis: "Most Muggles literally cannot see the entrance, while those who do enter remain unconscious of the magical world beyond the back wall."
+                    }
+                ]
+            },
+            
+            gringotts: {
+                name: "Gringotts Wizarding Bank",
+                category: "Accumulation & Descent Heterotopia",
+                color: "#696969",
+                textEvidence: '"Gringotts is the safest place in the world for anything you want to keep safe—\'cept maybe Hogwarts" (p. 63). The vaults extend deep underground.',
+                description: "Gringotts represents both a heterotopia of indefinitely accumulating time (wealth stored across generations) and a vertical heterotopia of descent into the underworld.",
+                principles: [
+                    {
+                        name: "Principle 4: Accumulation of Time",
+                        analysis: "Foucault describes museums and libraries as 'heterotopias in which time never stops building up.' Gringotts functions similarly—ancient wealth accumulated across centuries, frozen in its vaults."
+                    },
+                    {
+                        name: "Vertical Heterotopia (Katabasis)",
+                        analysis: "The cart journey descends deep underground, a literal underworld journey. The vaults exist 'hundreds of miles down'—an impossible depth that suggests the space follows its own geometric logic."
+                    },
+                    {
+                        name: "Alternative Authority",
+                        analysis: "Goblin control of Gringotts represents an alternative power structure where wizard authority does not fully extend."
+                    }
+                ]
+            },
+            
+            hogwarts: {
+                name: "Hogwarts School of Witchcraft and Wizardry",
+                category: "Central Heterotopia (All Six Principles)",
+                color: "#8b0000",
+                textEvidence: '"Hogwarts School of Witchcraft and Wizardry... Please find enclosed a list of all necessary books and equipment" (p. 57).',
+                description: "Hogwarts represents the primary heterotopia—a space that simultaneously embodies all six of Foucault's principles.",
+                principles: [
+                    {
+                        name: "Principle 1: Deviation/Crisis Heterotopia",
+                        analysis: "Hogwarts is a boarding school for magical children—those who deviate from Muggle normalcy. Magical children are segregated from both Muggle and adult wizard society."
+                    },
+                    {
+                        name: "Principle 3: Juxtaposition",
+                        analysis: "Moving staircases that connect impossible locations, portraits that serve as doorways, rooms that change. The castle contains spaces that cannot coexist in normal geometry."
+                    },
+                    {
+                        name: "Principle 4: Heterochrony",
+                        analysis: "A medieval castle in 1990s Britain, with ghosts who embody literal temporal rupture."
+                    },
+                    {
+                        name: "Principle 5: Ritual Access",
+                        analysis: "Entry requires: magical ability, the letter, transportation via Platform 9¾, and the Sorting Hat ceremony."
+                    }
+                ]
+            },
+            
+            sorting: {
+                name: "Sorting Hat Ceremony",
+                category: "Ritual System of Access",
+                color: "#8b4789",
+                textEvidence: 'The Sorting Hat determines placement within Hogwarts\' internal geography—your house determines your dormitory, dining location, and social networks.',
+                description: "The Sorting represents the ritual of entry that determines one's place within Hogwarts' spatial and social organization.",
+                principles: [
+                    {
+                        name: "Principle 5: Ritual Classification",
+                        analysis: "Foucault notes heterotopias require 'rites and purifications' for entry. The Sorting Hat performs this function—classifying students into house-based micro-heterotopias."
+                    }
+                ]
+            },
+            
+            mirror: {
+                name: "The Mirror of Erised",
+                category: "Illusion Heterotopia",
+                color: "#483d8b",
+                textEvidence: '"It does not do to dwell on dreams and forget to live" (p. 213). The Mirror shows "the deepest, most desperate desire of our hearts."',
+                description: "The Mirror exemplifies Foucault's sixth principle: heterotopias that create spaces of illusion, exposing real space as incomplete.",
+                principles: [
+                    {
+                        name: "Principle 6: Heterotopia of Illusion",
+                        analysis: "The Mirror shows not what is, but what is desired, thereby revealing the inadequacy of reality. Harry sees his dead parents; Ron sees himself as Head Boy."
+                    },
+                    {
+                        name: "Danger of Illusion",
+                        analysis: "Dumbledore warns that 'men have wasted away' before it—consumed by utopian visions that can never be realized."
+                    }
+                ]
+            },
+            
+            forest: {
+                name: "The Forbidden Forest",
+                category: "Transgressive Heterotopia",
+                color: "#2f4f2f",
+                textEvidence: '"The Forest is forbidden to all students... for good reason." Yet Harry enters it multiple times.',
+                description: "The Forbidden Forest represents the transgressive heterotopia—a space explicitly forbidden that defines the boundaries of permitted space.",
+                principles: [
+                    {
+                        name: "Principle 5: Prohibition as Access",
+                        analysis: "The Forest is explicitly forbidden, yet this prohibition makes it essential. Heroes must violate the prohibition."
+                    },
+                    {
+                        name: "Encounter with Otherness",
+                        analysis: "In the Forest, Harry encounters Voldemort drinking unicorn blood—absolute horror. The Forest is where the repressed returns."
+                    }
+                ]
+            },
+            
+            library: {
+                name: "Library (Restricted Section)",
+                category: "Accumulation Heterotopia",
+                color: "#8b7355",
+                textEvidence: '"The Restricted Section... books about dark and powerful magic." Harry uses the Invisibility Cloak to access forbidden texts.',
+                description: "The library embodies Foucault's heterotopia of accumulation—collecting knowledge across time with differential access.",
+                principles: [
+                    {
+                        name: "Principle 4: Accumulation of Knowledge",
+                        analysis: "The library contains thousands of books accumulating magical knowledge across centuries."
+                    },
+                    {
+                        name: "Knowledge as Danger",
+                        analysis: "Education requires access to knowledge, yet some knowledge threatens educational order."
+                    }
+                ]
+            },
+            
+            quidditch: {
+                name: "Quidditch Pitch",
+                category: "Compensatory Heterotopia",
+                color: "#1e3a8a",
+                textEvidence: '"Harry was speeding toward the ground... He caught the Snitch!" A sport where gravity is optional.',
+                description: "The Quidditch pitch represents a compensatory heterotopia where Muggle athletic limitations are transcended.",
+                principles: [
+                    {
+                        name: "Principle 6: Compensation",
+                        analysis: "Quidditch compensates for ground-based sports by adding the vertical dimension through flying."
+                    },
+                    {
+                        name: "Three-Dimensional Space",
+                        analysis: "The pitch juxtaposes multiple spatial planes—ground spectators, mid-air gameplay, high-altitude pursuit."
+                    }
+                ]
+            },
+            
+            chambers: {
+                name: "Underground Chambers",
+                category: "Descent Heterotopia / Katabasis",
+                color: "#8b7355",
+                textEvidence: 'A descent through trials: Fluffy, Devil\'s Snare, flying keys, wizard chess, troll, potions puzzle, and the Mirror chamber.',
+                description: "The underground chambers represent a katabasis (journey to the underworld) structured as nested tests.",
+                principles: [
+                    {
+                        name: "Sequential Juxtaposition",
+                        analysis: "Each chamber operates under different rules—animal guardian, botanical, aerial, strategy, intellectual, psychological."
+                    },
+                    {
+                        name: "Katabasis Pattern",
+                        analysis: "Harry must symbolically die (unconsciousness) and be reborn (waking in hospital)."
+                    }
+                ]
+            },
+            
+            common: {
+                name: "House Common Rooms",
+                category: "Micro-Heterotopias",
+                color: "#9d1a1a",
+                textEvidence: 'Each house has its own common room accessed by password. Gryffindor\'s guarded by the Fat Lady portrait.',
+                description: "House common rooms represent micro-heterotopias within Hogwarts, each creating distinct social environments.",
+                principles: [
+                    {
+                        name: "Nested Access Systems",
+                        analysis: "Each common room requires a password. Students are sorted into houses by the Sorting Hat's classification."
+                    },
+                    {
+                        name: "Spatial Hierarchy",
+                        analysis: "Gryffindor in towers (elevated), Slytherin in dungeons (underground), creating vertical stratification that reinforces identity."
+                    }
+                ]
+            },
+            
+            stairs: {
+                name: "Moving Staircases",
+                category: "Juxtaposition Heterotopia",
+                color: "#8b7355",
+                textEvidence: '"There were a hundred and forty-two staircases at Hogwarts... Some led somewhere different on a Friday" (p. 132).',
+                description: "The moving staircases literalize Foucault's principle of juxtaposition.",
+                principles: [
+                    {
+                        name: "Incompatible Spatial Relations",
+                        analysis: "A staircase cannot lead to two destinations, yet at Hogwarts they do, depending on day and time. Space becomes temporal."
+                    }
+                ]
+            },
+            
+            train: {
+                name: "Hogwarts Express",
+                category: "Mobile Heterotopia",
+                color: "#8b0000",
+                textEvidence: '"The train pulled out of the station..." A mobile threshold between worlds.',
+                description: "The Hogwarts Express represents what Foucault calls 'the heterotopia par excellence'—the ship/train.",
+                principles: [
+                    {
+                        name: "Foucault on Mobile Heterotopias",
+                        analysis: "Foucault: 'The ship is the heterotopia par excellence... a floating piece of space.' The Express moves between Platform 9¾ and Hogsmeade."
+                    },
+                    {
+                        name: "Liminal Transition",
+                        analysis: "Students change into robes during the journey, physically marking transformation from Muggle to magical world."
+                    }
+                ]
+            }
+        };
+        
+        function showAnalysis(key) {
+            const data = analyses[key];
+            if (!data) return;
+            
+            // Remove selected class from all location groups
+            document.querySelectorAll('.location-group').forEach(group => {
+                group.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked location
+            document.querySelector(`[data-location="${key}"]`).classList.add('selected');
+            
+            // Build analysis HTML
+            let html = `
+                <h2>${data.name}</h2>
+                <div class="category-tag" style="background: ${data.color};">
+                    ${data.category}
+                </div>
+                
+                <div class="textual-evidence">
+                    <strong>Textual Evidence:</strong> ${data.textEvidence}
+                </div>
+                
+                <div class="analysis-content">
+                    <h3>Heterotopian Analysis</h3>
+                    <p style="font-size: 1.1em;">${data.description}</p>
+                </div>
+                
+                <div class="analysis-content">
+                    <h3>Application of Foucault's Principles</h3>
+            `;
+            
+            data.principles.forEach(principle => {
+                html += `
+                    <div class="foucault-principle">
+                        <strong>${principle.name}</strong>
+                        <p style="margin-top: 8px;">${principle.analysis}</p>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            if (data.foucaultQuote) {
+                html += `
+                    <div class="textual-evidence" style="border-left-color: #8b7355; margin-top: 20px;">
+                        <strong>Foucault (1967):</strong> "${data.foucaultQuote}"
+                    </div>
+                `;
+            }
+            
+            document.getElementById('analysis').innerHTML = html;
+            document.getElementById('analysis').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
